@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Praveena 💖</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #ff5fa2, #ff9a8b, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    padding: 30px;
+    max-width: 350px;
+  }
+
+  h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    opacity: 0.9;
+    font-size: 1em;
+  }
+
+  .tap {
+    margin-top: 25px;
+    padding: 15px 25px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.25);
+    border: none;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+  }
+
+  .tap:hover {
+    transform: scale(1.08);
+  }
+
+  .message {
+    margin-top: 25px;
+    font-size: 1.1em;
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s linear forwards;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c3a3b84f2.mp3?filename=soft-love-ambient-11185.mp3">
+</audio>
+
+<div class="container">
+  <h1>Praveena 💗</h1>
+  <p>day-1 bestie energy only ✨</p>
+
+  <button class="tap" onclick="activate()">tap for vibes 💫</button>
+
+  <div class="message" id="msg"></div>
+</div>
+
+<script>
+let count = 0;
+const messages = [
+  "you’re my safe place 🫶",
+  "best friend, soul level 💕",
+  "no matter what, i got you 🤍",
+  "we grew together & that’s rare ✨",
+  "chosen family > everything ♾️",
+  "happy valentine’s, my person 💌"
+];
+
+function activate() {
+  document.getElementById("music").play();
+  createHeart();
+
+  if (count < messages.length) {
+    const msg = document.getElementById("msg");
+    msg.style.display = "block";
+    msg.innerText = messages[count];
+    count++;
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "0px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
